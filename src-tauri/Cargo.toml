@@ -21,12 +21,9 @@ tauri = { version = "2", features = [] }
 tauri-plugin-clipboard-manager = "2"
 tauri-plugin-notification = "2"
 tauri-plugin-opener = "2"
-serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-tokio = { version = "1", features = ["sync"] }
-uuid = { version = "1", features = ["v4"] }
 # Shared, transport-only IRC crate — the same one the desktop app uses.
-sic-irc = { path = "../../network-rs" }
+sic-irc = { path = "../../network-rs", features = ["tauri"] }
 
 [features]
 # Default Tauri custom-protocol feature parity with desktop.

@@ -1,7 +1,4 @@
-mod irc;
-
-use irc::commands::{irc_connect, irc_disconnect, irc_quit, irc_send};
-use irc::state::IrcState;
+use sic_irc::tauri_bridge::IrcState;
 
 /// Mobile entry point. Tauri's Android template calls this from the generated
 /// JNI glue; the `#[tauri::mobile_entry_point]` attribute exports it under the
@@ -16,12 +13,11 @@ pub fn run() {
         .plugin(tauri_plugin_clipboard_manager::init())
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_opener::init())
-        .manage(IrcState::new())
+        .manage(IrcState::default())
         .invoke_handler(tauri::generate_handler![
-            irc_connect,
-            irc_send,
-            irc_quit,
-            irc_disconnect,
+            sic_irc::irc_connect,
+            sic_irc::irc_send,
+            sic_irc::irc_disconnect,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
